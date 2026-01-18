@@ -65,5 +65,4 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/update/{id}', [StokBahanController::class, 'update'])->name('update');
         Route::get('/hapus/{id}', [StokBahanController::class, 'destroy'])->name('hapus');
     });
-
 });
