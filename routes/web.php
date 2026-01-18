@@ -8,12 +8,6 @@ use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\StokBahanController;
 use App\Http\Controllers\DashboardController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes - SI-CEMIL
-|--------------------------------------------------------------------------
-*/
-
 // --- ROUTE UMUM (Tanpa Login) ---
 Route::get('/', function () {
     return view('landing');
@@ -52,14 +46,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/hapus/{id}', [PelangganController::class, 'destroy'])->name('hapus');
     });
 
-    // Halaman Transaksi (SUDAH DIPERBAIKI)
+    // Halaman Transaksi
     Route::prefix('transaksi')->name('transaksi.')->group(function() {
         Route::get('/', [TransaksiController::class, 'index'])->name('index');
         Route::post('/simpan', [TransaksiController::class, 'store'])->name('simpan');
         Route::post('/update/{id}', [TransaksiController::class, 'update'])->name('update');
         Route::get('/hapus/{id}', [TransaksiController::class, 'destroy'])->name('hapus');
         
-        // Route Cetak (Menghapus kata 'transaksi' tambahan agar tidak 404)
+        // Route Cetak
         Route::get('/cetak-semua', [TransaksiController::class, 'cetakSemua'])->name('cetakSemua');
         Route::get('/cetak/{id}', [TransaksiController::class, 'cetakSatuan'])->name('cetak');
     });
