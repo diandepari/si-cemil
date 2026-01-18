@@ -10,16 +10,25 @@ use App\Models\Pelanggan;
 class TransaksiController extends Controller
 {
     /**
-     * Menampilkan semua data transaksi
+     * Menampilkan data transaksi (Sudah ditambahkan Fitur Filter)
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Mengambil transaksi beserta data pelanggan dan produknya (Eager Loading)
-        $transaksis = Transaksi::with(['pelanggan', 'produk'])->latest()->get();
-        
-        // Mengambil data untuk pilihan dropdown di Modal
+        // Mengambil data untuk pilihan dropdown
         $pelanggans = Pelanggan::all();
         $produks = Produk::all();
+
+        // LOGIKA FILTER UNTUK HALAMAN INDEX
+        $start_date = $request->start_date;
+        $end_date = $request->end_date;
+
+        $query = Transaksi::with(['pelanggan', 'produk']);
+
+        if ($start_date && $end_date) {
+            $query->whereBetween('tanggal_transaksi', [$start_date, $end_date]);
+        }
+
+        $transaksis = $query->latest()->get();
 
         return view('transaksi.index', compact('transaksis', 'pelanggans', 'produks'));
     }
@@ -98,14 +107,23 @@ class TransaksiController extends Controller
         return redirect()->back()->with('sukses', 'Transaksi dihapus!');
     }
 
-    // --- FITUR CETAK (REVISI FOLDER) ---
-
-    public function cetakSemua()
+    /**
+     * FITUR CETAK SEMUA / FILTERED (SUDAH PERBAIKAN FOLDER)
+     */
+    public function cetakSemua(Request $request)
     {
-        // Mengambil data lengkap dengan relasi agar nama produk/pelanggan tidak error
-        $transaksis = Transaksi::with(['pelanggan', 'produk'])->latest()->get();
-        
-        // Karena file kamu ada di folder 'transaksi', gunakan titik (.) sebagai pemisah
+        $start_date = $request->start_date;
+        $end_date = $request->end_date;
+
+        $query = Transaksi::with(['pelanggan', 'produk']);
+
+        if ($start_date && $end_date) {
+            $query->whereBetween('tanggal_transaksi', [$start_date, $end_date]);
+        }
+
+        $transaksis = $query->get();
+
+        // PERBAIKAN: Ditambah 'transaksi.' supaya mengarah ke folder yang benar
         return view('transaksi.transaksi_cetak', compact('transaksis'));
     }
 
@@ -113,7 +131,6 @@ class TransaksiController extends Controller
     {
         $t = Transaksi::with(['pelanggan', 'produk'])->findOrFail($id);
         
-        // Sesuaikan juga folder untuk struk satuan
         return view('transaksi.transaksi_struk', compact('t'));
     }
 }

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Penjualan SI-CEMIL</title>
@@ -33,7 +35,16 @@
 
     <div class="header">
         <h1>SI-CEMIL</h1>
-        <p>Laporan Transaksi Penjualan Seluruh</p>
+        
+        {{-- Logika keterangan filter harian/bulanan/tahunan --}}
+        @if(request('start_date') && request('end_date'))
+            <p>Laporan Transaksi Penjualan Periode: 
+               <strong>{{ date('d/m/Y', strtotime(request('start_date'))) }} - {{ date('d/m/Y', strtotime(request('end_date'))) }}</strong>
+            </p>
+        @else
+            <p>Laporan Transaksi Penjualan Seluruh</p>
+        @endif
+        
         <p>Tanggal Cetak: {{ date('d F Y, H:i') }}</p>
     </div>
 
@@ -73,10 +84,9 @@
     </div>
 
     <script>
-        // Otomatis buka dialog print saat halaman dimuat
-        window.onload = function() {
-            // window.print(); // Hapus komentar ini jika ingin langsung print otomatis
-        }
+        // window.onload = function() {
+        //     window.print(); 
+        // }
     </script>
 </body>
 </html>

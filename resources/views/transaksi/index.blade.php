@@ -38,6 +38,13 @@
     .table td, .table th {
         vertical-align: middle;
     }
+
+    /* Gaya tambahan untuk form filter */
+    .filter-card {
+        background: #fff;
+        border-radius: 15px;
+        border: 1px solid #eee;
+    }
 </style>
 
 <div class="container animate__animated animate__fadeIn">
@@ -63,14 +70,38 @@
             <p class="text-muted small mb-0"><i class="fa-solid fa-info-circle me-1"></i> Catat dan kelola setiap pesanan pelanggan</p>
         </div>
         <div class="d-flex gap-2">
-            {{-- Tombol Cetak Semua Laporan --}}
-            <a href="{{ url('/transaksi/cetak-semua') }}" class="btn btn-outline-danger shadow-sm px-4 py-2 rounded-pill fw-bold" target="_blank">
+            {{-- Tombol Cetak Laporan (Sekarang Dinamis mengikuti Filter) --}}
+            <a href="{{ url('/transaksi/cetak-semua?start_date='.request('start_date').'&end_date='.request('end_date')) }}" class="btn btn-outline-danger shadow-sm px-4 py-2 rounded-pill fw-bold" target="_blank">
                 <i class="fa-solid fa-print me-2"></i> Cetak Laporan
             </a>
             {{-- Tombol Tambah --}}
             <button class="btn btn-danger shadow px-4 py-2 rounded-pill animate__animated animate__bounceIn" data-bs-toggle="modal" data-bs-target="#modalTransaksi">
                 <i class="fa-solid fa-plus-circle me-2"></i> Tambah Transaksi
             </button>
+        </div>
+    </div>
+
+    {{-- BAGIAN FILTER TANGGAL --}}
+    <div class="card filter-card shadow-sm mb-4 border-0">
+        <div class="card-body p-3">
+            <form action="{{ url('/transaksi') }}" method="GET" class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-muted">DARI TANGGAL</label>
+                    <input type="date" name="start_date" class="form-control border-0 bg-light rounded-3" value="{{ request('start_date') }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-muted">SAMPAI TANGGAL</label>
+                    <input type="date" name="end_date" class="form-control border-0 bg-light rounded-3" value="{{ request('end_date') }}">
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-danger w-100 rounded-3 fw-bold">
+                        <i class="fa-solid fa-filter me-2"></i> Filter
+                    </button>
+                    <a href="{{ url('/transaksi') }}" class="btn btn-light w-100 rounded-3 fw-bold border">
+                        <i class="fa-solid fa-arrows-rotate me-2"></i> Reset
+                    </a>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -134,7 +165,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" class="text-center p-5 text-muted">Belum ada transaksi.</td>
+                            <td colspan="6" class="text-center p-5 text-muted">Data transaksi tidak ditemukan.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -144,7 +175,7 @@
     </div>
 </div>
 
-{{-- MODAL TAMBAH --}}
+{{-- MODAL TAMBAH (Sesuai kode asli kamu) --}}
 <div class="modal fade" id="modalTransaksi" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content shadow-lg">
@@ -205,7 +236,7 @@
     </div>
 </div>
 
-{{-- MODAL EDIT --}}
+{{-- MODAL EDIT (Sesuai kode asli kamu) --}}
 @foreach($transaksis as $t)
 <div class="modal fade" id="modalEditTransaksi{{ $t->id }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

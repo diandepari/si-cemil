@@ -11,7 +11,7 @@
         <div class="text-end d-none d-md-block">
             <span class="badge bg-white text-dark shadow-sm px-3 py-2 rounded-pill border">
                 <i class="fa-regular fa-calendar-check me-2 text-danger"></i> 
-                {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
+                {{ \Carbon\Carbon::now()->timezone('Asia/Jakarta')->translatedFormat('d F Y') }}
             </span>
         </div>
     </div>

@@ -2,6 +2,10 @@
 <html>
 <head>
     <title>Struk SI-CEMIL</title>
+    
+    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
+    
     <style>
         body { width: 80mm; font-family: monospace; padding: 5mm; }
         .text-center { text-align: center; }
